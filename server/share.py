@@ -1,5 +1,6 @@
 import subprocess
 from datetime import datetime
+from log import log
 
 
 class Share:
@@ -16,5 +17,7 @@ class Share:
             Share._default_gateway_ip = subprocess.run(
                 'ip route | grep default', shell=True, capture_output=True
             ).stdout.decode().split(' ')[2]
-        finally:
-            return Share._default_gateway_ip
+        except Exception as e:
+            log(f'Unknown default_gateway_ip ({repr(e)})', True)
+
+        return Share._default_gateway_ip
